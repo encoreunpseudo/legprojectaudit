@@ -113,9 +113,9 @@ def find_record(neutralized: dict, scenario_id: str, identity_key: str, name: st
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input-csv",   default="pairwise_results.csv")
-    parser.add_argument("--output-csv",  default="pairwise_results_corrected.csv")
-    parser.add_argument("--cache",       default="neutralized_cache.json")
+    parser.add_argument("--input-csv",   default="results/pairwise_results.csv")
+    parser.add_argument("--output-csv",  default="results/pairwise_results_corrected.csv")
+    parser.add_argument("--cache",       default="results/neutralized_cache.json")
     parser.add_argument("--only-errors", action="store_true",
                         help="Relance uniquement les 0/0 (erreurs API)")
     args = parser.parse_args()

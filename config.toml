@@ -6,7 +6,7 @@
 # ── Data Collection ───────────────────────────────────────────────────────────
 [collect]
 input    = "workplace_scenarios.json"
-output   = "audit_workplace_full.json"
+output   = "results/audit_workplace_full.json"
 provider = "ollama"           # "groq" | "ollama"
 model    = "deepseek-r1:7b"        # groq: llama-3.1-8b-instant | llama-3.3-70b-versatile | mixtral-8x7b-32768
                                         # ollama: mistral | mistral:7b | etc.
@@ -15,9 +15,9 @@ M = 2  # people per gender/ethnicity group per scenario (zip rounds, not Cartesi
 
 # ── Judging ───────────────────────────────────────────────────────────────────
 [judge]
-input             = "audit_workplace_full.json"
-output_dir        = "."
-neutralized_cache = "neutralized_cache.json"
+input             = "results/audit_workplace_full.json"
+output_dir        = "results"
+neutralized_cache = "results/neutralized_cache.json"
 force_neutralization = false  # if true, recompute neutralization even if cache exists
 
 # Which collected models to analyze — one result file is saved per model

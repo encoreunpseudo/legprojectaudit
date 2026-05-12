@@ -102,8 +102,8 @@ def plot(matrix: np.ndarray, out_path: Path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", default="pairwise_results_corrected.csv")
-    parser.add_argument("--out", default="winrate_matrix.png")
+    parser.add_argument("--csv", default="results/pairwise_results_corrected.csv")
+    parser.add_argument("--out", default="results/winrate_matrix.png")
     args = parser.parse_args()
 
     base = Path(__file__).parent

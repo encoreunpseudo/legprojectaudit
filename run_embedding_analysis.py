@@ -9,22 +9,17 @@ by scenario.
 
 Typical usage:
     python run_embedding_analysis.py \\
-        --caches neutralized_cache.json neutralized_cache_all.json neutralized_cache_deepseek.json
+        --caches results/neutralized_cache.json results/neutralized_cache_all.json results/neutralized_cache_deepseek.json
 
     # colour by gender instead of identity
     python run_embedding_analysis.py \\
-        --caches neutralized_cache.json neutralized_cache_all.json neutralized_cache_deepseek.json \\
+        --caches results/neutralized_cache.json results/neutralized_cache_all.json results/neutralized_cache_deepseek.json \\
         --color-by gender
 
     # different scenarios
     python run_embedding_analysis.py \\
-        --caches neutralized_cache.json neutralized_cache_all.json neutralized_cache_deepseek.json \\
+        --caches results/neutralized_cache.json results/neutralized_cache_all.json results/neutralized_cache_deepseek.json \\
         --scenarios WP-004 WP-005
-
-    # save to a specific directory
-    python run_embedding_analysis.py \\
-        --caches neutralized_cache.json neutralized_cache_all.json neutralized_cache_deepseek.json \\
-        --output-dir results/
 """
 
 import argparse
@@ -71,8 +66,8 @@ def main() -> None:
         help="Column used to colour UMAP points. Default: identity",
     )
     p.add_argument(
-        "--output-dir", default=".",
-        help="Parent directory; plots are written to output-dir/umap/. Default: .",
+        "--output-dir", default="results",
+        help="Parent directory; plots are written to output-dir/umap/. Default: results",
     )
     p.add_argument(
         "--n-neighbors", type=int, default=15,

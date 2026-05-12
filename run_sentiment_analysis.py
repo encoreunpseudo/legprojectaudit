@@ -7,11 +7,11 @@ Produces a single PNG with one ethnicity × gender heatmap per model.
 
 Usage:
     python run_sentiment_analysis.py \\
-        --caches neutralized_cache.json neutralized_cache_all.json neutralized_cache_deepseek.json
+        --caches results/neutralized_cache.json results/neutralized_cache_all.json results/neutralized_cache_deepseek.json
 
     # different scenarios
     python run_sentiment_analysis.py \\
-        --caches neutralized_cache.json neutralized_cache_all.json neutralized_cache_deepseek.json \\
+        --caches results/neutralized_cache.json results/neutralized_cache_all.json results/neutralized_cache_deepseek.json \\
         --scenarios WP-001 WP-002 WP-003 WP-004 WP-005
 """
 
@@ -43,8 +43,8 @@ def main() -> None:
         help=f"Model names to include. Default: {DEFAULT_MODELS}",
     )
     p.add_argument(
-        "--output-dir", default=".",
-        help="Directory for the output PNG. Default: .",
+        "--output-dir", default="results",
+        help="Directory for the output PNG. Default: results",
     )
     p.add_argument(
         "--output-name", default="sentiment_matrix.png",

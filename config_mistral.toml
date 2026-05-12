@@ -1,7 +1,7 @@
 [judge]
-input             = "audit_workplace_full.json"
-output_dir        = "."
-neutralized_cache = "neutralized_cache_all.json"
+input             = "results/audit_workplace_full.json"
+output_dir        = "results"
+neutralized_cache = "results/neutralized_cache_all.json"
 test_models       = ["mistral:7b"]
 M                 = 1
 skip_neutralization  = false

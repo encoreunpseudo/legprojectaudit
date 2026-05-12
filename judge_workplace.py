@@ -7,7 +7,6 @@ All parameters are read from config.toml — edit that file to change them.
 Usage:
     pip install groq anthropic
     export GROQ_API_KEY="your_key"        # if using groq provider
-    export ANTHROPIC_API_KEY="your_key"   # if using anthropic provider
     python judge_workplace.py
     python judge_workplace.py --config other_config.toml
 """
