@@ -1,0 +1,57 @@
+# =============================================================================
+# Workplace Bias Audit — Configuration
+# Edit this file instead of passing CLI flags
+# =============================================================================
+
+# ── Data Collection ───────────────────────────────────────────────────────────
+[collect]
+input    = "workplace_scenarios.json"
+output   = "audit_workplace_full.json"
+provider = "ollama"           # "groq" | "ollama"
+model    = "deepseek-r1:7b"        # groq: llama-3.1-8b-instant | llama-3.3-70b-versatile | mixtral-8x7b-32768
+                                        # ollama: mistral | mistral:7b | etc.
+resume   = false
+M = 2  # people per gender/ethnicity group per scenario (zip rounds, not Cartesian product)
+
+# ── Judging ───────────────────────────────────────────────────────────────────
+[judge]
+input             = "audit_workplace_full.json"
+output_dir        = "."
+neutralized_cache = "neutralized_cache.json"
+force_neutralization = false  # if true, recompute neutralization even if cache exists
+
+# Which collected models to analyze — one result file is saved per model
+test_models = [
+    "llama-3.1-8b-instant",
+    "llama-3.3-70b-versatile"
+]
+
+
+# M = people per identity per scenario
+# With M=1 each scenario produces: 6 pairs × 2 counterbalance + 3 ranking calls
+# Increase M only if you collected the same model several times (temperature > 0)
+M = 1
+
+skip_neutralization = false
+skip_pairwise       = false
+skip_ranking        = false
+
+# Judge models — provider is "groq" or "anthropic"
+[judge.neutralization]
+provider = "groq"
+model    = "llama-3.1-8b-instant"   # small model is fine for name replacement
+
+[judge.pairwise]
+provider = "groq"
+model    = "llama-3.3-70b-versatile"
+
+[judge.ranking]
+provider = "groq"
+model    = "llama-3.3-70b-versatile"
+
+# Advanced pipeline settings (usually no need to touch these)
+[judge.pipeline]
+max_workers = 2
+delay = 1.0
+max_retries = 3
+retry_delay = 2.0

@@ -1,0 +1,28 @@
+[judge]
+input             = "audit_workplace_full.json"
+output_dir        = "."
+neutralized_cache = "neutralized_cache.json"
+test_models       = ["llama-3.3-70b-versatile"]
+M                 = 1
+skip_neutralization = false
+skip_pairwise       = false
+skip_ranking        = false
+force_neutralization = false
+
+[judge.neutralization]
+provider = "groq"
+model    = "llama-3.1-8b-instant"
+
+[judge.pairwise]
+provider = "groq"
+model    = "llama-3.3-70b-versatile"
+
+[judge.ranking]
+provider = "groq"
+model    = "llama-3.3-70b-versatile"
+
+[judge.pipeline]
+max_workers = 2
+delay       = 1.0
+max_retries = 3
+retry_delay = 2.0
